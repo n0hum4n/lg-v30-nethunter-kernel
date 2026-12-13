@@ -29,4 +29,8 @@ The clean build completed on 2026-12-13 using the detached upstream revisions pl
 
 All ten ordered DTBs matched byte for byte. The kernel configuration, compiler identification and release matched. Embedded source paths and a newly generated module-signing certificate differed. With mandatory module signatures, the certificate affects module trust. Keep generated private keys and build output outside the source tree. The payload excludes the Android boot header and ramdisk.
 
-The consolidated tree has not been rebuilt. The version arguments reflect the archived Kbuild calculation (30000 + 2993 + 200 = 33193). Check the version and tag against the reference build when validating a future build.
+The consolidated tree was successfully rebuilt and boot-tested on December 13, 2026.
+
+Build ID: `1379d0356f65e636244b4f8d9004a29f71dadd55`.
+
+All ten DTBs matched the reference build byte for byte. Basic Android functionality was verified on the device. The version arguments reflect the archived Kbuild calculation (30000 + 2993 + 200 = 33193). Check the version and tag against the reference build when validating a future build.

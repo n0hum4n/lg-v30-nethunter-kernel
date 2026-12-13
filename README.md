@@ -79,6 +79,8 @@ Manual hardware testing and validation performed by the maintainer.
 
 Experimental development project. Not currently an officially supported Kali NetHunter device.
 
-The published source snapshot has been validated at file level; a separate compilation test remains pending.
+The consolidated source tree has been successfully compiled and boot-tested on the LG V30 H930DS.
+
+Android boot, Wi-Fi connectivity, ADB, KernelSU Next root access and Kali chroot were verified on the rebuilt kernel. Other hardware validation results refer to the previous tested build.
 
 Last hardware validation: December 13, 2026.
