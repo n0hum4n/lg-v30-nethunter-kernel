@@ -33,11 +33,12 @@ Other LG V30 variants have not been tested.
 | Internal Wi-Fi monitor mode — 5 GHz | Verified |
 | Wi-Fi channel switching | Verified |
 | Radiotap and RSSI | Verified |
-| USB HID keyboard | Bidirectional communication verified |
+| Wireless frame transmission | Unverified |
+| USB HID keyboard | Verified |
 | USB HID mouse | Enumeration verified |
 | USB CD-ROM | Verified |
-| USB Mass Storage | Read-only operation verified |
-| RNDIS | Bidirectional connectivity verified, stability limited |
+| USB Mass Storage | Read/write verified |
+| RNDIS | Verified with limitations |
 | Concurrent USB functions and ADB | Verified |
 | Android Bluetooth | Verified |
 | OverlayFS and tmpfs | Verified |
@@ -46,25 +47,11 @@ Other LG V30 variants have not been tested.
 ## Known limitations
 
 - Returning from Wi-Fi monitor mode to managed mode may require a reboot.
-- Wireless frame transmission has not been confirmed.
-- Switching from CD-ROM to Mass Storage may require a reboot.
-- RNDIS exhibited packet loss during reverse-direction testing.
-- USB mouse movement and writable Mass Storage have not been tested.
-- Bluetooth controllers are currently unavailable to Kali BlueZ.
+- Internal Bluetooth is currently unavailable to Kali BlueZ.
 - SELinux Enforcing compatibility remains unverified.
-- Installer validation is pending.
+- USB mode switching and RNDIS stability have known limitations.
 
-## Development and validation
-
-The project focuses on adapting and testing the existing LG V30 kernel for a modern Android environment.
-
-Development includes KernelSU Next integration, Qualcomm WLAN diagnostics, compatibility changes, kernel configuration analysis and hardware regression testing.
-
-A clean control build completed successfully. All ten device trees were reproduced with byte-for-byte identical results. The complete rebuilt kernel was not binary-identical to the hardware-tested image.
-
-The consolidated source snapshot has been validated at file level but has not undergone a separate compilation test.
-
-See [BUILD.md](BUILD.md) for build instructions and technical details.
+See [BUILD.md](BUILD.md) for technical details.
 
 ## Upstream projects
 
@@ -78,10 +65,20 @@ The original copyright notices, upstream attribution and license files are retai
 
 **n0hum4n**
 
-AI-assisted development and diagnostics using Codex and ChatGPT, with manual hardware testing and validation by the maintainer.
+AI-assisted kernel development, debugging and technical research.
+
+AI tools:
+
+- OpenAI Codex
+- ChatGPT
+- Locally hosted Qwen4 Uncensored
+
+Manual hardware testing and validation performed by the maintainer.
 
 ## Project status
 
 Experimental development project. Not currently an officially supported Kali NetHunter device.
+
+The published source snapshot has been validated at file level; a separate compilation test remains pending.
 
 Last hardware validation: December 13, 2026.
