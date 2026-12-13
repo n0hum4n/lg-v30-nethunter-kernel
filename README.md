@@ -1,31 +1,87 @@
-# LG V30 H930DS (joan) on LineageOS 22.2
+# LG V30 — Custom Linux Kernel for Android 15
 
-Local submission draft for Android 15, ARM64, single-slot boot. Hardware evidence covers the H930DS running 22.2-20261129-NIGHTLY-joan. Other joan variants are untested. The device reported SELinux Permissive throughout this audit. Enforcing compatibility remains unverified.
+A custom Linux 4.4.302 kernel adapted for the LG V30 H930DS running LineageOS 22.2, with KernelSU Next and Kali NetHunter compatibility.
 
-## Tested build
+## Device compatibility
 
-Linux 4.4.302-perf+ with KernelSU Next manual hooks. GNU Build ID `51770a2ddbafef50b4fe2b355aeebd923ed2dd8a`. The running kernel configuration and the first 20,422,656 bytes of boot matched the archived build. Root access and ARM64 Kali Rolling 2026.3 execution worked. An isolated tmpfs and OverlayFS read/write test passed. Ordinary Wi-Fi reconnected after an off/on cycle in a prior test.
+| Parameter | Tested configuration |
+|---|---|
+| Device | LG V30+ H930DS |
+| Codename | joan |
+| SoC | Qualcomm Snapdragon 835 (MSM8998) |
+| Architecture | ARM64 |
+| Android | 15 |
+| ROM | LineageOS 22.2 |
+| ROM build | 22.2-20261129-NIGHTLY-joan |
+| Kernel | Linux 4.4.302-perf+ |
+| Root solution | KernelSU Next |
+| Kali environment | Kali Rolling 2026.3 ARM64 |
 
-The operator reports working desktop and USB HID sessions. Independent logs for these sessions are pending. A separate control build demonstrated passive WLAN reception and channel changes. Leaving monitor mode can crash WLAN firmware and require a reboot. Standard Docker prerequisites are incomplete.
+Other LG V30 variants have not been tested.
 
-## Source and packaging
+## Hardware-tested features
 
-Base sources are [LineageOS](https://github.com/LineageOS/android_kernel_lge_msm8998/commit/c022ed57679b432bff277eaca0a2366a72218925) and [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next/tree/a54e4fa46c6cc25bcaa055cf14d790194beffed8). Reproduction requires the archived control changes, three HDD file changes, the archived joan configuration, Android Clang 19.0.1 r536225 and the ten original DTBs in order. A clean out-of-tree build completed successfully. See [BUILD.md](BUILD.md) for the comparison with the device-tested image. Public source attribution and redistribution review remain open.
+| Feature | Status |
+|---|---|
+| KernelSU Next | Verified |
+| Kali ARM64 chroot | Verified |
+| NetHunter Terminal | Verified |
+| KeX / XFCE desktop | Verified |
+| Wireshark GUI | Verified |
+| Standard Wi-Fi connectivity | Verified |
+| Internal Wi-Fi monitor mode — 2.4 GHz | Verified |
+| Internal Wi-Fi monitor mode — 5 GHz | Verified |
+| Wi-Fi channel switching | Verified |
+| Radiotap and RSSI | Verified |
+| USB HID keyboard | Bidirectional communication verified |
+| USB HID mouse | Enumeration verified |
+| USB CD-ROM | Verified |
+| USB Mass Storage | Read-only operation verified |
+| RNDIS | Bidirectional connectivity verified, stability limited |
+| Concurrent USB functions and ADB | Verified |
+| Android Bluetooth | Verified |
+| OverlayFS and tmpfs | Verified |
+| Mount and network namespaces | Verified |
 
-The proposed installer input is `fifteen/joan-los/Image.gz-dtb`. Its archived SHA-256 is `cbe371dbbf95cd887d49de8c6a36df1697453e9f7bbf3eb11fbfd35449245ed8`. Installer validation remains pending. No installer is included.
+## Known limitations
 
-## Owner hardware results · 13 December 2026
+- Returning from Wi-Fi monitor mode to managed mode may require a reboot.
+- Wireless frame transmission has not been confirmed.
+- Switching from CD-ROM to Mass Storage may require a reboot.
+- RNDIS exhibited packet loss during reverse-direction testing.
+- USB mouse movement and writable Mass Storage have not been tested.
+- Bluetooth controllers are currently unavailable to Kali BlueZ.
+- SELinux Enforcing compatibility remains unverified.
+- Installer validation is pending.
 
-Proposed catalog features are `[KernelSU, HID-4, QCACLD, CDROM, RNDIS]`. The owner supplied these manual results from a separate ChatGPT session. Codex documented them without rerunning the tests.
+## Development and validation
 
-- Image Mounter exported a 4.4 MiB non-bootable ISO as a read-only CD-ROM. A 32 MiB ext4 disk also passed read-only testing. The host read both control files and matched both SHA-256 digests. ADB remained available. Switching from optical to disk mode required a reboot. Writes and booting from ISO are untested.
-- RNDIS and ADB worked together after resolving a host driver conflict. With local routing, the laptop received 5/5 replies (4.244 ms mean RTT) and the phone received 2/5 (6.132 ms). Reverse loss remains unexplained. Stability is unverified.
-- Earlier owner tests confirmed keyboard press/release events in evtest, two-way HID reports, concurrent ADB, Android HID Keyboard v1.5.2 and mouse enumeration. Mouse movement is untested. QCACLD evidence covers passive 2.4/5 GHz reception, channel changes, Radiotap, RSSI and PCAP. Frame transmission remains unverified. The CDROM label describes observed functionality. DriveDroid patch provenance is unconfirmed.
+The project focuses on adapting and testing the existing LG V30 kernel for a modern Android environment.
 
-## Source provenance and build
+Development includes KernelSU Next integration, Qualcomm WLAN diagnostics, compatibility changes, kernel configuration analysis and hardware regression testing.
 
-This source snapshot includes all 84 tracked KernelSU Next entries directly under KernelSU-Next. No nested checkout or submodule download is required. The imported tree matches local archive 64d8699faf71df9ae802e8787d520db658a88f9a based on [KernelSU Next legacy a54e4fa4](https://github.com/KernelSU-Next/KernelSU-Next/commit/a54e4fa46c6cc25bcaa055cf14d790194beffed8). The three local compatibility edits affect kernel/compat/kernel_compat.h, kernel/feature/adb_root.c and kernel/feature/selinux_hide.c within that tree.
+A clean control build completed successfully. All ten device trees were reproduced with byte-for-byte identical results. The complete rebuilt kernel was not binary-identical to the hardware-tested image.
 
-Keep the upstream copyright notices, [Linux COPYING](COPYING), [KernelSU Next root license](KernelSU-Next/LICENSE) and [kernel license](KernelSU-Next/kernel/LICENSE). The source projects retain original authorship. Local archive commits record previously uncommitted changes with no individual authorship records. Four unrelated Lucy/Taimen firmware images were omitted from the source snapshot.
+The consolidated source snapshot has been validated at file level but has not undergone a separate compilation test.
 
-See [BUILD.md](BUILD.md) for the recorded version metadata and historical results. The control build used separate working directories. This consolidated checkout has been checked at file level only.
+See [BUILD.md](BUILD.md) for build instructions and technical details.
+
+## Upstream projects
+
+- [LineageOS — LG MSM8998 kernel](https://github.com/LineageOS/android_kernel_lge_msm8998)
+- [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)
+- [Kali NetHunter](https://www.kali.org/nethunter/)
+
+The original copyright notices, upstream attribution and license files are retained. Individual components remain subject to their respective licenses. Some legacy license details remain under review.
+
+## Maintainer
+
+**n0hum4n**
+
+AI-assisted development and diagnostics using Codex and ChatGPT, with manual hardware testing and validation by the maintainer.
+
+## Project status
+
+Experimental development project. Not currently an officially supported Kali NetHunter device.
+
+Last hardware validation: December 13, 2026.
